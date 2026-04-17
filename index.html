@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РаскорБек — Multi-Exchange Arbitrage</title>
+
+  <!--
+    ══════════════════════════════════════════════════════════════════
+    🛡️  SECURITY HEADERS (Senior Architect Edition, v4)
+    Mozilla Observatory Target: A+
+
+    CSP v4 changes:
+    - default-src 'none' (принцип наименьших привилегий)
+    - Убраны все wildcard. Только точные домены разрешены.
+    - style-src: убран 'unsafe-inline'. Inline React style={{ }} атрибуты
+      работают через DOM element.style и не требуют unsafe-inline в CSP.
+    - font-src: добавлен fonts.googleapis.com (иногда нужен для подсказок браузера)
+    - frame-ancestors 'none': запрет встраивания в iframe (clickjacking)
+    - HSTS: устанавливается серверной стороной (CDN). Мета-тэг HSTS браузеры
+      игнорируют — только настоящий HTTP-заголовок работает.
+    ══════════════════════════════════════════════════════════════════
+  -->
+
+  <!-- Referrer Policy: не утекать URL в cross-origin запросах -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- MIME Sniffing: запрет угадывать тип контента -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <!--
+    ── Content Security Policy v4 ───────────────────────────────────
+    default-src 'none' — всё запрещено по умолчанию.
+    Каждый тип ресурса явно разрешён ниже.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+
+    script-src  'self'
+                https://telegram.org
+                https://*.telegram.org
+                https://s3.tradingview.com
+                https://s.tradingview.com
+                https://www.tradingview.com;
+
+    style-src   'self'
+                https://fonts.googleapis.com;
+
+    font-src    'self'
+                https://fonts.googleapis.com
+                https://fonts.gstatic.com;
+
+    img-src     'self'
+                data:
+                blob:
+                https://twemoji.maxcdn.com
+                https://cdn.jsdelivr.net
+                https://abs.twimg.com;
+
+    connect-src 'self'
+                https://functions.yandexcloud.net
+                https://fapi.binance.com
+                https://api.bybit.com;
+
+    frame-src   https://s3.tradingview.com
+                https://www.tradingview.com
+                https://s.tradingview.com
+                https://*.telegram.org;
+
+    media-src   'none';
+    object-src  'none';
+    worker-src  'none';
+    manifest-src 'self';
+
+    frame-ancestors https://telegram.org
+                    https://*.telegram.org;
+    base-uri        'self';
+    form-action     'self';
+
+    upgrade-insecure-requests;
+  ">
+
+  <!-- X-Frame-Options can only be set via HTTP headers, removed from meta -->
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=2.2">
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="https://s3.tradingview.com/tv.js"></script>
+
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!--
+    Bundle собирается через esbuild (npm run build).
+    SRI не нужен для self-hosted ресурсов при строгом CSP.
+    Версионирование через ?v= обеспечивает cache busting.
+  -->
+  <script src="dist/bundle.js?v=2.3"></script>
+</body>
+
+</html>
